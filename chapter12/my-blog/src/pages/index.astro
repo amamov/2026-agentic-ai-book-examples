@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+
+const posts = (
+  await getCollection(
+    "posts",
+    ({ data }) => (import.meta.env.PROD ? !data.draft : true),
+  )
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>내 기술 블로그</title>
+  </head>
+  <body>
+    <h1>내 기술 블로그</h1>
+    <ul>
+      {posts.map((post) => (
+        <li>
+          <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+          {post.data.draft && " (초안)"}
+          <time datetime={post.data.date.toISOString()}>
+            {post.data.date.toLocaleDateString("ko-KR")}
+          </time>
+        </li>
+      ))}
+    </ul>
+  </body>
+</html>

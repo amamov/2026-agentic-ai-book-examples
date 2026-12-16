@@ -1,0 +1,12 @@
+[project]
+name = "chapter09"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "google-adk==1.33.0",
+    "litellm==1.77.1",
+    "python-dotenv==1.1.1",
+    "openai==2.24.0",
+    "chromadb==1.5.9",
+    "pypdf==6.11.0",
+]

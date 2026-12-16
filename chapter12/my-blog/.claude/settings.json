@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": ["Read", "Grep", "Glob", "Bash(npm run build:*)", "Bash(astro:*)"],
+    "deny": ["Bash(rm -rf:*)", "Bash(sudo:*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {"type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-frontmatter.sh"}
+        ]
+      }
+    ]
+  }
+}

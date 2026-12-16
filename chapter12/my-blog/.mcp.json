@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "imagetools": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp/"
+    },
+    "fetch": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "env": {}
+    },
+    "fs-blog": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "./public/images"
+      ],
+      "env": {}
+    }
+  }
+}

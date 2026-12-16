@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from "astro:content";
+import BlogPost from "../../layouts/BlogPost.astro";
+
+export async function getStaticPaths() {
+  // 개발 서버에서는 초안도 보이고,
+  // 빌드(배포)에서는 draft: true 글을 뺀다.
+  const posts = await getCollection(
+    "posts",
+    ({ data }) => import.meta.env.PROD ? !data.draft : true,
+  );
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BlogPost
+  title={post.data.title}
+  description={post.data.description}
+  date={post.data.date}
+>
+  <Content />
+</BlogPost>

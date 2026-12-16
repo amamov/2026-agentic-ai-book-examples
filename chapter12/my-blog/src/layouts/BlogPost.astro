@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+}
+const { title, description, date } = Astro.props;
+---
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <article>
+      <h1>{title}</h1>
+      <time datetime={date.toISOString()}>
+        {date.toLocaleDateString("ko-KR")}
+      </time>
+      <slot />
+    </article>
+  </body>
+</html>
