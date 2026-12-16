@@ -40,17 +40,15 @@ cp .env.example .env    # OPENAI_API_KEY 값을 채운다
 uv run python -c "from main import run_once; s = run_once('LangGraph'); print(s.iteration, s.seo_score)"
 ```
 
-6.7.4절 Flow 시각화: `from flow import BlogFlow; BlogFlow().plot("blog_flow_graph")` (아래 참고).
+6.7.4절 Flow 시각화: `from flow import BlogFlow; BlogFlow().plot("blog_flow_graph")`.
 
 ## 책과 다른 점
 
-- CrewAI는 책의 0.177.0 대신 `crewai[tools]==1.15.52`를 쓴다(이유는 5장 README와 같다). 1.15.52가 `requests>=2.33.0`을 요구하므로 `requests`도 2.32.3에서 2.34.2로 올렸다.
-- CrewAI 1.x는 터미널에서 실행할 때마다 끝에 「View trace? [y/N] (20s timeout)」 확인 창을 띄웁니다. `.env`에 `CREWAI_TRACING_ENABLED=false`를 넣으면 뜨지 않습니다(`.env.example`에 넣어 두었습니다).
-- CrewAI 1.x의 `plot("blog_flow_graph")`은 작업 폴더가 아니라 임시 폴더에 확장자 없는 파일로 그래프를 만들고 브라우저로 바로 엽니다. 반환값이 그 파일 경로입니다. 라우터의 문자열 라벨 화살표는 정적으로 추론되지 않는다는 경고가 함께 나옵니다. 「Plot saved as ...」 문구도 나오지 않는다.
+- `flow.py`의 두 LLM에 `additional_drop_params=["stop"]`를 더했다. 이유는 5장 README와 같다(CrewAI 0.177.0이 `stop` 오류 재시도 때 `extra_body`를 지워 `temperature` 오류로 멈춘다).
 - 작가 Task의 「마크다운 코드 블록(''')」은 백틱 세 개(```)로 바로잡았다.
 - `WIKI_HEADERS`의 User-Agent는 동작하는 영문 예시 값으로 넣었다. 실제로 쓸 때는 자신의 정보로 바꾼다.
 - SEO 점수와 반복 횟수, 글 내용은 LLM 응답에 따라 실행마다 달라진다.
 
 ## 버전
 
-책의 `pyproject.toml`에서 `crewai[tools]`(0.177.0 → 1.15.52)와 `requests`(2.32.3 → 2.34.2)를 올렸다. python-dotenv 1.2.3은 그대로다.
+책의 `pyproject.toml` 그대로다(crewai[tools] 0.177.0, python-dotenv 1.2.3, requests 2.32.3). requests 2.32.3으로 고정해도 crewai 0.177.0과 함께 `uv sync`가 된다(5장은 requests를 따로 고정하지 않아 2.34.2가 설치된다).
