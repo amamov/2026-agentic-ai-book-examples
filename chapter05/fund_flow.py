@@ -41,18 +41,12 @@ llm = LLM(
     model="openai/gpt-6-luna",
     temperature=0.2,
     extra_body={"reasoning_effort": "none"},
-    # gpt-6-luna는 stop 매개변수를 받지 않는다. 미리 빼 두지 않으면 CrewAI 0.177.0이
-    # 재시도하면서 extra_body까지 지워 temperature 오류(400)가 난다.
-    additional_drop_params=["stop"],
 )
 
 manager_llm = LLM(
     model="openai/gpt-6-luna",
     temperature=0.3,
     extra_body={"reasoning_effort": "none"},
-    # gpt-6-luna는 stop 매개변수를 받지 않는다. 미리 빼 두지 않으면 CrewAI 0.177.0이
-    # 재시도하면서 extra_body까지 지워 temperature 오류(400)가 난다.
-    additional_drop_params=["stop"],
 )
 
 DISCLAIMER = (

@@ -37,11 +37,14 @@ cp .env.example .env    # OPENAI_API_KEY 값을 채운다
 >>> get_stock_fundamental.run(ticker="AAPL")
 ```
 
-5.7.6절 Flow 시각화: `from fund_flow import FundFlow; FundFlow().plot("fund_flow_graph")` 를 실행하면 `fund_flow_graph.html` 이 생긴다.
+5.7.6절 Flow 시각화: `from fund_flow import FundFlow; FundFlow().plot("fund_flow_graph")` (아래 참고).
 
 ## 책과 다른 점
 
-- `fund_flow.py`의 두 LLM에 `additional_drop_params=["stop"]`를 더했다. `gpt-6-luna`는 `stop` 매개변수를 받지 않는데, CrewAI 0.177.0은 이 오류를 받으면 `stop`을 빼고 다시 호출하면서 `extra_body`(reasoning_effort)까지 지운다. 그러면 `temperature` 0.2가 거절되어 `BadRequestError`(temperature does not support 0.2)로 멈춘다.
+- CrewAI는 책의 0.177.0 대신 `crewai[tools]==1.15.52`를 쓴다. 0.177.0은 `gpt-6-luna`가 `stop` 매개변수를 받지 않아 첫 호출에서 멈춘다. 1.15.52는 책 코드 그대로 동작한다.
+- CrewAI 1.x는 터미널에서 실행할 때마다 끝에 「View trace? [y/N] (20s timeout)」 확인 창을 띄웁니다. `.env`에 `CREWAI_TRACING_ENABLED=false`를 넣으면 뜨지 않습니다(`.env.example`에 넣어 두었습니다).
+- CrewAI 1.x의 `plot("fund_flow_graph")`은 작업 폴더가 아니라 임시 폴더에 확장자 없는 파일로 그래프를 만들고 브라우저로 바로 엽니다. 반환값이 그 파일 경로입니다. 라우터의 문자열 라벨 화살표는 정적으로 추론되지 않는다는 경고가 함께 나옵니다.
+- 1.x에서는 `FundFlow()`를 만들거나 메서드를 직접 부를 때(5.7.2절) 「Starting Flow Execution」, 「Using Tool」 같은 로그가 나오지 않고 반환값만 나온다.
 - 예제 5.12의 `manager_llm = LLM(model="gpt-6-luna", temperature=0.3)` 줄은 바로 위 정의를 덮어쓰는 남은 줄이라 뺐다.
 - `tools.py`의 두 가격 Tool은 `history()` 결과에서 종가가 빈(NaN) 행을 뺀다. 장 마감 직후 등에 마지막 거래일 행의 종가가 NaN으로 와서 `latest_close`와 `change_pct`가 `nan`이 되는 경우가 있다.
 - `get_stock_fundamental`은 종목 이름(`longName`, `shortName`)이 없으면 `available=False`를 돌려준다. yfinance 1.3.0은 없는 종목 코드에도 `{'trailingPegRatio': None}`을 돌려주므로 `if not info:`만으로는 잘못된 코드를 걸러 내지 못한다.
@@ -49,4 +52,4 @@ cp .env.example .env    # OPENAI_API_KEY 값을 채운다
 
 ## 버전
 
-책의 `pyproject.toml` 그대로다(crewai[tools] 0.177.0, python-dotenv 1.2.3, yfinance 1.3.0, pandas 2.2.3). 이 조합으로 `uv sync`와 실행이 된다.
+책의 `pyproject.toml`에서 `crewai[tools]`만 1.15.52로 올렸다(python-dotenv 1.2.3, yfinance 1.3.0, pandas 2.2.3은 그대로).

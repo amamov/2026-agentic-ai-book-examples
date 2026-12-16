@@ -11,7 +11,6 @@ greeter = Agent(
         model="openai/gpt-6-luna",
         temperature=0.2,
         extra_body={"reasoning_effort": "none"},
-        additional_drop_params=["stop"],  # gpt-6-luna는 stop 파라미터를 받지 않는다
     ),
     verbose=False,
 )
